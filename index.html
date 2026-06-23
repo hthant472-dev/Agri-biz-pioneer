@@ -3,231 +3,287 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Five Spheres of Earth(By AEC stream)</title>
+    <title>Monsoon Rice Economic Analysis Tool</title>
     <style>
-        /* အခြေခံ စတိုင်လ်များ */
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
         body {
-            background-color: #f0f4f8;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
             color: #333;
+            margin: 0;
             padding: 20px;
+        }
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #27ae60;
+            padding-bottom: 10px;
+        }
+        .section-title {
+            font-size: 1.2rem;
+            color: #27ae60;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        .grid-inputs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        .form-group {
             display: flex;
             flex-direction: column;
-            align-items: center;
         }
-
-        header {
-            text-align: center;
-            margin-bottom: 30px;
-            padding: 20px;
+        label {
+            margin-bottom: 5px;
+            font-weight: 600;
+            font-size: 0.95rem;
         }
-
-        header h1 {
-            color: #2c3e50;
-            font-size: 2.5rem;
-            margin-bottom: 10px;
-        }
-
-        header p {
-            color: #7f8c8d;
-            font-size: 1.1rem;
-        }
-
-        /* Tab ခလုတ်များ စတိုင်လ် */
-        .tab-container {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 10px;
-            margin-bottom: 30px;
-            max-width: 900px;
-            width: 100%;
-        }
-
-        .tab-btn {
-            padding: 12px 24px;
+        input {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
             font-size: 1rem;
-            font-weight: bold;
-            cursor: pointer;
-            border: none;
-            border-radius: 25px;
-            background-color: #fff;
-            color: #555;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-            transition: all 0.3s ease;
         }
-
-        /* ခလုတ် တစ်ခုချင်းစီအတွက် ကာလာခွဲခြင်း */
-        .tab-btn[data-target="atmosphere"]:hover, .tab-btn[data-target="atmosphere"].active { background-color: #3498db; color: white; }
-        .tab-btn[data-target="hydrosphere"]:hover, .tab-btn[data-target="hydrosphere"].active { background-color: #2980b9; color: white; }
-        .tab-btn[data-target="geosphere"]:hover, .tab-btn[data-target="geosphere"].active { background-color: #e67e22; color: white; }
-        .tab-btn[data-target="cryosphere"]:hover, .tab-btn[data-target="cryosphere"].active { background-color: #9b59b6; color: white; }
-        .tab-btn[data-target="biosphere"]:hover, .tab-btn[data-target="biosphere"].active { background-color: #2ecc71; color: white; }
-
-        /* အကြောင်းအရာ ပြသရမည့် Content Box */
-        .content-container {
-            background-color: #fff;
-            padding: 40px;
-            border-radius: 12px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-            max-width: 800px;
+        input:focus {
+            border-color: #27ae60;
+            outline: none;
+        }
+        button {
             width: 100%;
-            min-height: 300px;
-        }
-
-        .sphere-content {
-            display: none; /* အစပိုင်းတွင် အကုန်ဖျောက်ထားမည် */
-            animation: fadeIn 0.5s ease;
-        }
-
-        .sphere-content.active {
-            display: block; /* Active ဖြစ်တဲ့ တစ်ခုပဲ ပြမည် */
-        }
-
-        .sphere-title {
-            font-size: 2rem;
-            margin-bottom: 15px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        /* Content ခွဲအလိုက် ခေါင်းစဉ်အရောင်များ */
-        #atmosphere .sphere-title { color: #3498db; }
-        #hydrosphere .sphere-title { color: #2980b9; }
-        #geosphere .sphere-title { color: #e67e22; }
-        #cryosphere .sphere-title { color: #9b59b6; }
-        #biosphere .sphere-title { color: #2ecc71; }
-
-        .sphere-description {
+            padding: 12px;
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 6px;
             font-size: 1.1rem;
-            line-height: 1.8;
+            cursor: pointer;
+            margin-top: 25px;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background-color: #219653;
+        }
+        .results-box {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #eef9f1;
+            border-left: 5px solid #27ae60;
+            border-radius: 6px;
+            display: none; 
+        }
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #ddd;
+            font-size: 1.05rem;
+        }
+        .result-item:last-child {
+            border-bottom: none;
+        }
+        .highlight {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        .badge {
+            padding: 4px 10px;
+            border-radius: 4px;
+            color: white;
+            font-weight: bold;
+            font-size: 0.9rem;
+            margin-left: 10px;
+        }
+        .bg-success { background-color: #27ae60; }
+        .bg-danger { background-color: #e74c3c; }
+        .bg-warning { background-color: #f39c12; }
+        
+        .interpretation-text {
+            margin-top: 8px;
+            font-size: 0.95rem;
             color: #555;
+            font-style: italic;
+            background: #fff;
+            padding: 8px;
+            border-radius: 4px;
+            border: 1px dashed #ccc;
+            width: 100%;
         }
-
-        .example-list {
-            margin-top: 15px;
-            padding-left: 20px;
-        }
-
-        .example-list li {
-            margin-bottom: 8px;
-        }
-
-        /* Animation 効果 */
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* Responsive ဖုန်းများအတွက် */
-        @media (max-width: 600px) {
-            .tab-container { flex-direction: column; width: 100%; }
-            .tab-btn { width: 100%; border-radius: 8px; }
-            .content-container { padding: 20px; }
+        .break-even-note {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+            margin-top: 4px;
         }
     </style>
 </head>
 <body>
 
-<header>
-    <h1>The 5 Spheres of Earth</h1>
-    <p>ကမ္ဘာမြေကြီးကို ဖွဲ့စည်းထားသော အပြန်အလှန်အမှီသဟဲပြုစနစ်ကြီး ၅ ခု</p>
-</header>
-
-<div class="tab-container">
-    <button class="tab-btn active" data-target="atmosphere">Atmosphere</button>
-    <button class="tab-btn" data-target="hydrosphere">Hydrosphere</button>
-    <button class="tab-btn" data-target="geosphere">Geosphere</button>
-    <button class="tab-btn" data-target="cryosphere">Cryosphere</button>
-    <button class="tab-btn" data-target="biosphere">Biosphere</button>
-</div>
-
-<div class="content-container">
-
-    <div id="atmosphere" class="sphere-content active">
-        <h2 class="sphere-title">🌬️ Atmosphere (လေထု)</h2>
-        <p class="sphere-description">
-            Atmosphere ဆိုသည်မှာ ကမ္ဘာမြေကြီးကို ဝန်းရံထားသည့် ဓာတ်ငွေ့အလွှာ (လေထု) ကြီး ဖြစ်သည်။ ၎င်းသည် ကျွန်ုပ်တို့ သက်ရှိများ အသက်ရှူရန် အောက်ဆီဂျင်ကို ပေးစွမ်းပြီး နေမှလာသော အန္တရာယ်ရှိသည့် ရောင်ခြည်များကို ကာကွယ်ပေးသည်။
-        </p>
-        <ul class="example-list">
-            <li><strong>ပါဝင်ပစ္စည်းများ:</strong> နိုင်ထရိုဂျင် (၇၈%)၊ အောက်ဆီဂျင် (၂၁%)၊ အာဂွန်နှင့် ကာဗွန်ဒိုင်အောက်ဆိုက်။</li>
-            <li><strong>ဖြစ်စဉ်များ:</strong> တိမ်များဖြစ်ပေါ်ခြင်း၊ လေတိုက်ခြင်းနှင့် ရာသီဥတုအပြောင်းအလဲများ။</li>
-        </ul>
+<div class="container">
+    <h2>မုတ်သုံစပါး စီးပွားရေးတွက်ချက်မှုစနစ် (Monsoon Rice Economic Analysis By Agri-biz pioneer team)</h2>
+    
+    <div class="section-title">၁။ အထွက်နှုန်းနှင့် စျေးနှုန်း (Production & Price)</div>
+    <div class="grid-inputs">
+        <div class="form-group">
+            <label for="yield">စုစုပေါင်းအထွက်နှုန်း - TP / Y (တင်း/ဧက):</label>
+            <input type="number" id="yield" value="0" min="0">
+        </div>
+        <div class="form-group">
+            <label for="price">စပါးစျေးနှုန်း - Py (ကျပ်/တင်း):</label>
+            <input type="number" id="price" value="0" min="0">
+        </div>
     </div>
 
-    <div id="hydrosphere" class="sphere-content">
-        <h2 class="sphere-title">💧 Hydrosphere (ရေထု)</h2>
-        <p class="sphere-description">
-            Hydrosphere ဆိုသည်မှာ ကမ္ဘာပေါ်တွင်ရှိသမျှသော အရည်အခြေအနေရှိသည့် ရေထုအားလုံးကို ဆိုလိုသည်။ ကမ္ဘာ့မျက်နှာပြင်၏ ၇၁ ရာခိုင်နှုန်းခန့်ကို ရေထုက ဖုံးလွှမ်းထားသည်။
-        </p>
-        <ul class="example-list">
-            <li><strong>ပါဝင်ပစ္စည်းများ:</strong> သမုဒ္ဒရာများ၊ ပင်လယ်များ၊ မြစ်ချောင်းများ၊ အိုင်များနှင့် မြေအောက်ရေ။</li>
-            <li><strong>အရေးပါပုံ:</strong> ကမ္ဘာ့အပူချိန်ကို ထိန်းညှိပေးပြီး ရေစံနစ်လှည့်ပတ်မှု (Water Cycle) ကို ဖြစ်ပေါ်စေသည်။</li>
-        </ul>
+    <div class="section-title">၂။ သွင်းအားစုကုန်ကျစရိတ်များ - TVC (Variable Costs - ကျပ်/ဧက)</div>
+    <div class="grid-inputs">
+        <div class="form-group">
+            <label for="seeds">မျိုးစေ့ဖိုး (Seeds):</label>
+            <input type="number" id="seeds" value="0" min="0">
+        </div>
+        <div class="form-group">
+            <label for="fertilizers">မြေသြဇာဖိုး (Fertilizers):</label>
+            <input type="number" id="fertilizers" value="0" min="0">
+        </div>
+        <div class="form-group">
+            <label for="pesticides">ပိုးသတ်/ပေါင်းသတ်ဆေး (Pesticides/Herbicides):</label>
+            <input type="number" id="pesticides" value="0" min="0">
+        </div>
+        <div class="form-group">
+            <label for="labor">လုပ်အားခ (Hired Labor):</label>
+            <input type="number" id="labor" value="0" min="0">
+        </div>
+        <div class="form-group">
+            <label for="machinery">စက်ကိရိယာငှားရမ်းခ (Machine Rental):</label>
+            <input type="number" id="machinery" value="0" min="0">
+        </div>
+        <div class="form-group">
+            <label for="other">အခြားကုန်ကျစရိတ်များ (Other Variable Costs):</label>
+            <input type="number" id="other" value="0" min="0">
+        </div>
     </div>
 
-    <div id="geosphere" class="sphere-content">
-        <h2 class="sphere-title">⛰️ Geosphere (ကျောက်ထု / ကမ္ဘာ့အပေါ်ယံလွှာ)</h2>
-        <p class="sphere-description">
-            Geosphere (တစ်ခါတစ်ရံ Lithosphere ဟုခေါ်သည်) ဆိုသည်မှာ ကမ္ဘာမြေကြီး၏ တုတ်ခိုင်လှသော အစိုင်အခဲအပိုင်း၊ ကျောက်ဆောင်များ၊ မြေဆီလွှာများနှင့် ကမ္ဘာ့အတွင်းပိုင်း အလွှာများကို ဆိုလိုသည်။
-        </p>
-        <ul class="example-list">
-            <li><strong>ပါဝင်ပစ္စည်းများ:</strong> တောင်တန်းများ၊ ကျောက်တုံးများ၊ သဲများ၊ မြေဆီလွှာနှင့် ကမ္ဘာ့ဗဟိုချက် (Core)။</li>
-            <li><strong>ဖြစ်စဉ်များ:</strong> ငလျင်လှုပ်ခြင်း၊ မီးတောင်ပေါက်ကွဲခြင်းနှင့် တောင်တန်းများ ဖြစ်ပေါ်ခြင်း။</li>
-        </ul>
-    </div>
+    <button type="button" onclick="calculateAnalysis()">တွက်ချက်မည် (Calculate)</button>
 
-    <div id="cryosphere" class="sphere-content">
-        <h2 class="sphere-title">❄️ Cryosphere (ရေခဲထု)</h2>
-        <p class="sphere-description">
-            Cryosphere ဆိုသည်မှာ ကမ္ဘာပေါ်တွင် ရေခဲ သို့မဟုတ် နှင်းအဖြစ် အေးခဲနေသည့် အစိတ်အပိုင်းများကို သီးသန့်ခေါ်ဆိုခြင်းဖြစ်သည်။ ၎င်းသည် ကမ္ဘာ့ရာသီဥတုနှင့် ပင်လယ်ရေမျက်နှာပြင်ကို ထိန်းညှိရာတွင် အလွန်အရေးပါသည်။
-        </p>
-        <ul class="example-list">
-            <li><strong>ပါဝင်ပစ္စည်းများ:</strong> တောင်ဝင်ရိုးစွန်းရှိ ရေခဲပြင်ကြီးများ (Glaciers)၊ နှင်းများနှင့် ပင်လယ်ရေခဲတုံးများ။</li>
-            <li><strong>အရေးပါပုံ:</strong> နေရောင်ခြည်ကို ပြန်လည်ရောင်ပြန်ဟပ်ပေးခြင်းဖြင့် ကမ္ဘာကြီး ပူနွေးမလာအောင် ကာကွယ်ပေးသည်။</li>
-        </ul>
-    </div>
+    <div class="results-box" id="resultsBox">
+        <div class="section-title" style="margin-top: 0;">တွက်ချက်ရရှိသော ရလဒ်များ (Analysis Results)</div>
+        
+        <div class="result-item">
+            <span>စုစုပေါင်း ဝင်ငွေ (Total Return - TR):</span>
+            <div><span class="highlight" id="resTR">0</span> ကျပ်/ဧက (MMK/ac)</div>
+        </div>
+        
+        <div class="result-item">
+            <span>စုစုပေါင်း သွင်းအားစုစရိတ် (Total Variable Cost - TVC):</span>
+            <div><span class="highlight" id="resTVC">0</span> ကျပ်/ဧက (MMK/ac)</div>
+        </div>
+        
+        <div class="result-item">
+            <span>အသားတင်အကျိုးအမြတ် (Gross Margin / Gross Benefits - GM):</span>
+            <div><span class="highlight" id="resGM">0</span> ကျပ်/ဧက (MMK/ac)</div>
+        </div>
+        
+        <div class="result-item" style="flex-direction: column; align-items: flex-start;">
+            <div style="display: flex; justify-content: space-between; width: 100%;">
+                <span>အကျိုးအမြတ် ကုန်ကျစရိတ် အချိုး (Benefit Cost Ratio - BCR):</span>
+                <div>
+                    <span class="highlight" id="resBCR">0</span> 
+                    <span id="bcrBadge" class="badge"></span>
+                </div>
+            </div>
+            <div id="bcrInterpretation" class="interpretation-text"></div>
+        </div>
 
-    <div id="biosphere" class="sphere-content">
-        <h2 class="sphere-title">🌿 Biosphere (ဇီဝထု)</h2>
-        <p class="sphere-description">
-            Biosphere ဆိုသည်မှာ အထက်ဖော်ပြပါ လေထု၊ ရေထု၊ မြေထုများထဲတွင် မှီတင်းနေထိုင်ကြသော သက်ရှိမှန်သမျှနှင့် ၎င်းတို့ ကျင်လည်ကျက်စားရာ စနစ်ကြီးတစ်ခုလုံးကို ဆိုလိုသည်။
-        </p>
-        <ul class="example-list">
-            <li><strong>ပါဝင်ပစ္စည်းများ:</strong> လူသားများ၊ တိရစ္ဆာန်များ၊ အပင်များ၊ မှိုများနှင့် သေးငယ်သော ဗက်တီးရီးယားများ။</li>
-            <li><strong>ဆက်စပ်မှု:</strong> ဇီဝထုသည် ကျန်ရှိသော စနစ် ၄ ခုလုံးအပေါ် မှီခိုပြီး အပြန်အလှန် သက်ရောက်မှုရှိနေသည်။</li>
-        </ul>
+        <div class="section-title" style="color: #d35400; border-bottom: 2px solid #d35400;">၃။ အရှုံးအမြတ်ကျေမည့်အမှတ် ခန့်မှန်းချက် (Break-even Point Estimation)</div>
+
+        <div class="result-item" style="flex-direction: column; align-items: flex-start;">
+            <div style="display: flex; justify-content: space-between; width: 100%;">
+                <span>အရှုံးအမြတ်ကျေမည့် အထွက်နှုန်း (Break-even Yield):</span>
+                <div><span class="highlight" id="resBE_Yield">0</span> တင်း/ဧက (Basket/ac)</div>
+            </div>
+            <div class="break-even-note">※ လက်ရှိစပါးစျေးနှုန်းအတိုင်းဆိုလျှင် စိုက်ပျိုးစရိတ်ကျေရန် အနည်းဆုံး ထွက်ရှိရမည့် စပါးတင်းအရေအတွက်။</div>
+        </div>
+        
+        <div class="result-item" style="flex-direction: column; align-items: flex-start;">
+            <div style="display: flex; justify-content: space-between; width: 100%;">
+                <span>အရှုံးအမြတ်ကျေမည့် စျေးနှုန်း (Break-even Price):</span>
+                <div><span class="highlight" id="resBE_Price">0</span> ကျပ်/တင်း (MMK/Basket)</div>
+            </div>
+            <div class="break-even-note">※ လက်ရှိအထွက်နှုန်းအတိုင်းဆိုလျှင် စိုက်ပျိုးစရိတ်ကျေရန် ရောင်းချရမည့် အနိမ့်ဆုံးစပါးစျေးနှုန်း။</div>
+        </div>
     </div>
-<a href="index1.html">Next page</a>
 </div>
 
 <script>
-    // ခလုတ်များနှင့် Content များကို လှမ်းယူခြင်း
-    const tabs = document.querySelectorAll('.tab-btn');
-    const contents = document.querySelectorAll('.sphere-content');
+function calculateAnalysis() {
+    try {
+        // Inputs
+        const yieldTP = parseFloat(document.getElementById('yield').value) || 0;
+        const pricePY = parseFloat(document.getElementById('price').value) || 0;
+        
+        const seeds = parseFloat(document.getElementById('seeds').value) || 0;
+        const fertilizers = parseFloat(document.getElementById('fertilizers').value) || 0;
+        const pesticides = parseFloat(document.getElementById('pesticides').value) || 0;
+        const labor = parseFloat(document.getElementById('labor').value) || 0;
+        const machinery = parseFloat(document.getElementById('machinery').value) || 0;
+        const other = parseFloat(document.getElementById('other').value) || 0;
 
-    tabs.forEach(tab => {
-        tab.addEventListener('click', () => {
-            // ၁။ အရင် active ဖြစ်နေတဲ့ ခလုတ်က class ကို ဖယ်ထုတ်
-            tabs.forEach(t => t.classList.remove('active'));
-            // ၂။ အခုနှိပ်လိုက်တဲ့ ခလုတ်ကို active class ထည့်
-            tab.classList.add('active');
+        // Slide 23 & 24 Formulas
+        const TR = yieldTP * pricePY;
+        const TVC = seeds + fertilizers + pesticides + labor + machinery + other;
+        const GM = TR - TVC;
+        const BCR = TVC > 0 ? (TR / TVC) : 0;
 
-            // ၃။ အရင်ပြနေတဲ့ Content တွေကို အကုန်ဖျောက်
-            contents.forEach(content => content.classList.remove('active'));
-            
-            // ၄။ နှိပ်လိုက်တဲ့ ခလုတ်ရဲ့ Target ID အတိုင်း Content ကို ရှာပြီးပြပေး
-            const targetId = tab.getAttribute('data-target');
-            document.getElementById(targetId).classList.add('active');
-        });
-    });
+        // Slide 25 Formulas (Break-even)
+        const breakEvenYield = pricePY > 0 ? (TVC / pricePY) : 0;
+        const breakEvenPrice = yieldTP > 0 ? (TVC / yieldTP) : 0;
+
+        // Update Text
+        document.getElementById('resTR').innerText = TR.toLocaleString();
+        document.getElementById('resTVC').innerText = TVC.toLocaleString();
+        document.getElementById('resGM').innerText = GM.toLocaleString();
+        document.getElementById('resBCR').innerText = BCR.toFixed(2);
+        document.getElementById('resBE_Yield').innerText = breakEvenYield.toFixed(2);
+        document.getElementById('resBE_Price').innerText = Math.round(breakEvenPrice).toLocaleString();
+
+        // Slide 24 - BCR Interpretation Details
+        const badge = document.getElementById('bcrBadge');
+        const interpDiv = document.getElementById('bcrInterpretation');
+        
+        if (BCR > 1) {
+            badge.innerText = "BCR > 1";
+            badge.className = "badge bg-success";
+            interpDiv.innerHTML = "<strong>သုံးသပ်ချက်:</strong> လုပ်ငန်းသည် အကျိုးအမြတ်ရှိပါသည်။ ရရှိလာမည့် အကျိုးကျေးဇူးများသည် ကုန်ကျစရိတ်များထက် ပိုမိုများပြားသည်။ <br><span style='color:#7f8c8d;'>(The investment is profitable, and the benefits outweigh the variable cash costs.)</span>";
+        } else if (BCR < 1 && BCR > 0) {
+            badge.innerText = "BCR < 1";
+            badge.className = "badge bg-danger";
+            interpDiv.innerHTML = "<strong>သုံးသပ်ချက်:</strong> လုပ်ငန်းသည် အရှုံးပေါ်နေပါသည်။ မျှော်မှန်းထားသော ဝင်ငွေထက် ကုန်ကျစရိတ်များက ပိုမိုများပြားနေသည်။ <br><span style='color:#7f8c8d;'>(The project loses money, as the expenses are greater than the expected returns.)</span>";
+        } else if (BCR === 1 && TVC > 0) {
+            badge.innerText = "BCR = 1";
+            badge.className = "badge bg-warning";
+            interpDiv.innerHTML = "<strong>သုံးသပ်ချက်:</strong> အရှုံးအမြတ်ကျေပါသည်။ ရရှိသော အကျိုးကျေးဇူးနှင့် ကုန်ကျစရိတ် လုံးဝညီမျှသည်။ <br><span style='color:#7f8c8d;'>(Benefits perfectly equal the costs.)</span>";
+        } else {
+            badge.innerText = "-";
+            badge.className = "badge";
+            interpDiv.innerText = "တွက်ချက်ရန် အချက်အလက် မလုံလောက်ပါ။";
+        }
+
+        // Show Results Box
+        document.getElementById('resultsBox').style.display = 'block';
+
+    } catch (error) {
+        alert("တွက်ချက်မှုတွင် အမှားအယွင်းရှိနေပါသည်။ ဂဏန်းများကို သေချာစွာ ပြန်စစ်ပေးပါ။");
+        console.error(error);
+    }
+}
 </script>
 
 </body>
