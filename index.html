@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Five Spheres of Earth(By AEC stream)</title>
+    <style>
+        /* အခြေခံ စတိုင်လ်များ */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f0f4f8;
+            color: #333;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+        }
+
+        header h1 {
+            color: #2c3e50;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: #7f8c8d;
+            font-size: 1.1rem;
+        }
+
+        /* Tab ခလုတ်များ စတိုင်လ် */
+        .tab-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+            max-width: 900px;
+            width: 100%;
+        }
+
+        .tab-btn {
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            border-radius: 25px;
+            background-color: #fff;
+            color: #555;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+
+        /* ခလုတ် တစ်ခုချင်းစီအတွက် ကာလာခွဲခြင်း */
+        .tab-btn[data-target="atmosphere"]:hover, .tab-btn[data-target="atmosphere"].active { background-color: #3498db; color: white; }
+        .tab-btn[data-target="hydrosphere"]:hover, .tab-btn[data-target="hydrosphere"].active { background-color: #2980b9; color: white; }
+        .tab-btn[data-target="geosphere"]:hover, .tab-btn[data-target="geosphere"].active { background-color: #e67e22; color: white; }
+        .tab-btn[data-target="cryosphere"]:hover, .tab-btn[data-target="cryosphere"].active { background-color: #9b59b6; color: white; }
+        .tab-btn[data-target="biosphere"]:hover, .tab-btn[data-target="biosphere"].active { background-color: #2ecc71; color: white; }
+
+        /* အကြောင်းအရာ ပြသရမည့် Content Box */
+        .content-container {
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            max-width: 800px;
+            width: 100%;
+            min-height: 300px;
+        }
+
+        .sphere-content {
+            display: none; /* အစပိုင်းတွင် အကုန်ဖျောက်ထားမည် */
+            animation: fadeIn 0.5s ease;
+        }
+
+        .sphere-content.active {
+            display: block; /* Active ဖြစ်တဲ့ တစ်ခုပဲ ပြမည် */
+        }
+
+        .sphere-title {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Content ခွဲအလိုက် ခေါင်းစဉ်အရောင်များ */
+        #atmosphere .sphere-title { color: #3498db; }
+        #hydrosphere .sphere-title { color: #2980b9; }
+        #geosphere .sphere-title { color: #e67e22; }
+        #cryosphere .sphere-title { color: #9b59b6; }
+        #biosphere .sphere-title { color: #2ecc71; }
+
+        .sphere-description {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .example-list {
+            margin-top: 15px;
+            padding-left: 20px;
+        }
+
+        .example-list li {
+            margin-bottom: 8px;
+        }
+
+        /* Animation 効果 */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive ဖုန်းများအတွက် */
+        @media (max-width: 600px) {
+            .tab-container { flex-direction: column; width: 100%; }
+            .tab-btn { width: 100%; border-radius: 8px; }
+            .content-container { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>The 5 Spheres of Earth</h1>
+    <p>ကမ္ဘာမြေကြီးကို ဖွဲ့စည်းထားသော အပြန်အလှန်အမှီသဟဲပြုစနစ်ကြီး ၅ ခု</p>
+</header>
+
+<div class="tab-container">
+    <button class="tab-btn active" data-target="atmosphere">Atmosphere</button>
+    <button class="tab-btn" data-target="hydrosphere">Hydrosphere</button>
+    <button class="tab-btn" data-target="geosphere">Geosphere</button>
+    <button class="tab-btn" data-target="cryosphere">Cryosphere</button>
+    <button class="tab-btn" data-target="biosphere">Biosphere</button>
+</div>
+
+<div class="content-container">
+
+    <div id="atmosphere" class="sphere-content active">
+        <h2 class="sphere-title">🌬️ Atmosphere (လေထု)</h2>
+        <p class="sphere-description">
+            Atmosphere ဆိုသည်မှာ ကမ္ဘာမြေကြီးကို ဝန်းရံထားသည့် ဓာတ်ငွေ့အလွှာ (လေထု) ကြီး ဖြစ်သည်။ ၎င်းသည် ကျွန်ုပ်တို့ သက်ရှိများ အသက်ရှူရန် အောက်ဆီဂျင်ကို ပေးစွမ်းပြီး နေမှလာသော အန္တရာယ်ရှိသည့် ရောင်ခြည်များကို ကာကွယ်ပေးသည်။
+        </p>
+        <ul class="example-list">
+            <li><strong>ပါဝင်ပစ္စည်းများ:</strong> နိုင်ထရိုဂျင် (၇၈%)၊ အောက်ဆီဂျင် (၂၁%)၊ အာဂွန်နှင့် ကာဗွန်ဒိုင်အောက်ဆိုက်။</li>
+            <li><strong>ဖြစ်စဉ်များ:</strong> တိမ်များဖြစ်ပေါ်ခြင်း၊ လေတိုက်ခြင်းနှင့် ရာသီဥတုအပြောင်းအလဲများ။</li>
+        </ul>
+    </div>
+
+    <div id="hydrosphere" class="sphere-content">
+        <h2 class="sphere-title">💧 Hydrosphere (ရေထု)</h2>
+        <p class="sphere-description">
+            Hydrosphere ဆိုသည်မှာ ကမ္ဘာပေါ်တွင်ရှိသမျှသော အရည်အခြေအနေရှိသည့် ရေထုအားလုံးကို ဆိုလိုသည်။ ကမ္ဘာ့မျက်နှာပြင်၏ ၇၁ ရာခိုင်နှုန်းခန့်ကို ရေထုက ဖုံးလွှမ်းထားသည်။
+        </p>
+        <ul class="example-list">
+            <li><strong>ပါဝင်ပစ္စည်းများ:</strong> သမုဒ္ဒရာများ၊ ပင်လယ်များ၊ မြစ်ချောင်းများ၊ အိုင်များနှင့် မြေအောက်ရေ။</li>
+            <li><strong>အရေးပါပုံ:</strong> ကမ္ဘာ့အပူချိန်ကို ထိန်းညှိပေးပြီး ရေစံနစ်လှည့်ပတ်မှု (Water Cycle) ကို ဖြစ်ပေါ်စေသည်။</li>
+        </ul>
+    </div>
+
+    <div id="geosphere" class="sphere-content">
+        <h2 class="sphere-title">⛰️ Geosphere (ကျောက်ထု / ကမ္ဘာ့အပေါ်ယံလွှာ)</h2>
+        <p class="sphere-description">
+            Geosphere (တစ်ခါတစ်ရံ Lithosphere ဟုခေါ်သည်) ဆိုသည်မှာ ကမ္ဘာမြေကြီး၏ တုတ်ခိုင်လှသော အစိုင်အခဲအပိုင်း၊ ကျောက်ဆောင်များ၊ မြေဆီလွှာများနှင့် ကမ္ဘာ့အတွင်းပိုင်း အလွှာများကို ဆိုလိုသည်။
+        </p>
+        <ul class="example-list">
+            <li><strong>ပါဝင်ပစ္စည်းများ:</strong> တောင်တန်းများ၊ ကျောက်တုံးများ၊ သဲများ၊ မြေဆီလွှာနှင့် ကမ္ဘာ့ဗဟိုချက် (Core)။</li>
+            <li><strong>ဖြစ်စဉ်များ:</strong> ငလျင်လှုပ်ခြင်း၊ မီးတောင်ပေါက်ကွဲခြင်းနှင့် တောင်တန်းများ ဖြစ်ပေါ်ခြင်း။</li>
+        </ul>
+    </div>
+
+    <div id="cryosphere" class="sphere-content">
+        <h2 class="sphere-title">❄️ Cryosphere (ရေခဲထု)</h2>
+        <p class="sphere-description">
+            Cryosphere ဆိုသည်မှာ ကမ္ဘာပေါ်တွင် ရေခဲ သို့မဟုတ် နှင်းအဖြစ် အေးခဲနေသည့် အစိတ်အပိုင်းများကို သီးသန့်ခေါ်ဆိုခြင်းဖြစ်သည်။ ၎င်းသည် ကမ္ဘာ့ရာသီဥတုနှင့် ပင်လယ်ရေမျက်နှာပြင်ကို ထိန်းညှိရာတွင် အလွန်အရေးပါသည်။
+        </p>
+        <ul class="example-list">
+            <li><strong>ပါဝင်ပစ္စည်းများ:</strong> တောင်ဝင်ရိုးစွန်းရှိ ရေခဲပြင်ကြီးများ (Glaciers)၊ နှင်းများနှင့် ပင်လယ်ရေခဲတုံးများ။</li>
+            <li><strong>အရေးပါပုံ:</strong> နေရောင်ခြည်ကို ပြန်လည်ရောင်ပြန်ဟပ်ပေးခြင်းဖြင့် ကမ္ဘာကြီး ပူနွေးမလာအောင် ကာကွယ်ပေးသည်။</li>
+        </ul>
+    </div>
+
+    <div id="biosphere" class="sphere-content">
+        <h2 class="sphere-title">🌿 Biosphere (ဇီဝထု)</h2>
+        <p class="sphere-description">
+            Biosphere ဆိုသည်မှာ အထက်ဖော်ပြပါ လေထု၊ ရေထု၊ မြေထုများထဲတွင် မှီတင်းနေထိုင်ကြသော သက်ရှိမှန်သမျှနှင့် ၎င်းတို့ ကျင်လည်ကျက်စားရာ စနစ်ကြီးတစ်ခုလုံးကို ဆိုလိုသည်။
+        </p>
+        <ul class="example-list">
+            <li><strong>ပါဝင်ပစ္စည်းများ:</strong> လူသားများ၊ တိရစ္ဆာန်များ၊ အပင်များ၊ မှိုများနှင့် သေးငယ်သော ဗက်တီးရီးယားများ။</li>
+            <li><strong>ဆက်စပ်မှု:</strong> ဇီဝထုသည် ကျန်ရှိသော စနစ် ၄ ခုလုံးအပေါ် မှီခိုပြီး အပြန်အလှန် သက်ရောက်မှုရှိနေသည်။</li>
+        </ul>
+    </div>
+<a href="index1.html">Next page</a>
+</div>
+
+<script>
+    // ခလုတ်များနှင့် Content များကို လှမ်းယူခြင်း
+    const tabs = document.querySelectorAll('.tab-btn');
+    const contents = document.querySelectorAll('.sphere-content');
+
+    tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            // ၁။ အရင် active ဖြစ်နေတဲ့ ခလုတ်က class ကို ဖယ်ထုတ်
+            tabs.forEach(t => t.classList.remove('active'));
+            // ၂။ အခုနှိပ်လိုက်တဲ့ ခလုတ်ကို active class ထည့်
+            tab.classList.add('active');
+
+            // ၃။ အရင်ပြနေတဲ့ Content တွေကို အကုန်ဖျောက်
+            contents.forEach(content => content.classList.remove('active'));
+            
+            // ၄။ နှိပ်လိုက်တဲ့ ခလုတ်ရဲ့ Target ID အတိုင်း Content ကို ရှာပြီးပြပေး
+            const targetId = tab.getAttribute('data-target');
+            document.getElementById(targetId).classList.add('active');
+        });
+    });
+</script>
+
+</body>
+</html>
